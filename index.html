@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aussie Breach Bingo</title>
+<meta name="claude:search" content="A playable bingo card of Australian cyber attacks and data breaches from June to December 2026, with 195 squares. Orange squares are companies already hacked; white squares are big brands still standing, which players tap to cross off when they get hit. Dark poster style in yellow and orange, with line counts, a search box and a copyable score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#16181D;--panel:#22252D;--line:#343843;--ink:#F4F4F2;--mute:#B8BCC6;--yel:#F5E50A;--hit:#C2410C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:'Archivo Black',Inter,sans-serif}
+button,input{font:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wm{position:fixed;inset:-40vmax;z-index:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-24deg);overflow:hidden}
+.wm span{white-space:nowrap;font:44px 'Archivo Black',sans-serif;letter-spacing:.04em;color:rgba(150,150,160,.08)}
+.wrap{position:relative;z-index:1;max-width:3000px;margin:0 auto;padding:28px clamp(16px,3vw,48px) 40px}
+header{display:flex;flex-direction:column;gap:12px}
+.tag{display:inline-block;background:var(--yel);color:var(--bg);font-weight:800;font-size:13px;padding:5px 10px;border-radius:4px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;color:var(--mute);font-size:15px}
+.title{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{margin:0;font-size:clamp(40px,6.4vw,120px);line-height:.95;color:var(--yel);letter-spacing:-.02em}
+.me{display:inline-flex;gap:8px;align-items:center;background:var(--yel);color:var(--bg);border-radius:999px;padding:8px 16px;font-weight:800;text-decoration:none;margin-bottom:8px}
+.me span{font-weight:600}
+.lede{margin:0;max-width:70ch;font-size:clamp(16px,1.6vw,20px);color:#E3E5EA}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:6px}
+.stat{display:flex;gap:8px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.stat b{font:26px 'Archivo Black',sans-serif}
+.stat small{color:var(--mute);font-size:14px}
+.key{display:flex;gap:8px;align-items:center;font-size:14px;color:#D5D8DF}
+.key i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.banner{font:24px 'Archivo Black',sans-serif;color:var(--bg);background:var(--yel);padding:6px 16px;border-radius:10px;transform:rotate(-2deg)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-left:auto}
+.tools input{min-height:44px;width:min(260px,100%);padding:0 14px;border-radius:10px;border:1px solid #4A4F5C;background:var(--bg);color:var(--ink);font-size:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #4A4F5C;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--yel);color:var(--bg);border-color:var(--yel)}
+.btn:focus-visible,.tools input:focus-visible,.c:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.note{font-size:14px;color:var(--mute);min-height:20px}
+@media (max-width:700px){.tools{margin-left:0;width:100%}.tools input{flex:1 1 100%;width:100%}.tools .btn{flex:1 1 auto}.top{font-size:14px}.banner{font-size:19px}}
+</style>
+<div class="wm" aria-hidden="true" id="wm"></div>
+<div class="wrap">
+<header>
+  <div class="top"><span class="tag">Jun to Dec 2026 · Collector's edition</span><span>First to a line wins 12 months of free credit monitoring. A full house wins a brand new identity. Someone has already made you one.</span></div>
+  <div class="title"><h1>AUSSIE BREACH BINGO</h1><a class="me" href="https://www.instagram.com/tyr1_/">Ty Tamby-Rajah <span>@tyr1_</span></a></div>
+  <p class="lede">Six months. 121 breaches. 74 survivors. 195 squares. Orange means already hacked. White means still standing, for now: tap it the day it hits the news. Your card saves in your browser. Lines are counted on the full 14 by 14 card, so on smaller screens the squares simply stack down the page.</p>
+  <div class="bar">
+    <div class="stat"><b id="count">121</b><small>of 195 crossed off</small></div>
+    <div class="stat"><b id="lines">0</b><small>of 30 lines</small></div>
+    <div class="key"><i style="background:var(--hit)"></i>Already hacked</div>
+    <div class="key"><i style="background:#fff"></i>Still standing (for now)</div>
+    <div class="banner" id="banner" role="status" hidden></div>
+    <div class="tools">
+      <label for="q" style="position:absolute;left:-9999px">Find a company</label>
+      <input id="q" type="search" placeholder="Find a company" autocomplete="off">
+      <button class="btn" id="compact" type="button" aria-pressed="false">Names only</button>
+      <button class="btn" id="copy" type="button">Copy my score</button>
+      <button class="btn" id="reset" type="button">Reset card</button>
+    </div>
+  </div>
+  <div class="note" id="note" aria-live="polite"></div>
+</header>
+<style>
+.board{margin-top:14px;padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.compact .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+@media (min-width:2300px){.grid{grid-template-columns:repeat(14,minmax(0,1fr))}}
+@media (min-width:1560px){.compact .grid{grid-template-columns:repeat(14,minmax(0,1fr))}}
+@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.compact .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.c{min-height:0;padding:10px 10px 38px}.c .n{font-size:15px}.c .q{font-size:13px}.wm span{font-size:28px}}
+.c{position:relative;min-height:196px;padding:12px 11px 40px;border-radius:12px;border:2px solid #fff;background:#fff;color:var(--bg);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:5px;overflow:hidden;transition:transform .12s}
+.c:hover{transform:translateY(-2px)}
+.c .n{font-size:16px;line-height:1.15;font-weight:800;padding-right:24px}
+.c .m{font-size:11px;line-height:1.35;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#1E6B37}
+.c .q{font-size:13px;line-height:1.36;font-weight:500}
+.c .x{position:absolute;right:9px;top:11px;display:none}
+.c .s{position:absolute;right:9px;bottom:9px;font:12px 'Archivo Black',sans-serif;letter-spacing:.06em;border-radius:6px;padding:2px 7px;border:2px dashed var(--bg)}
+.c.on{background:var(--hit);border-color:var(--hit);color:#fff}
+.c.on .m{color:#FFE3D3}
+.c.on .x{display:block}
+.c.on .s{border:2px solid #fff;transform:rotate(-6deg)}
+.c.free{background:var(--yel);border-color:var(--yel);color:var(--bg);cursor:default}
+.c.free .m{color:#3A3A2A}
+.c.dim{opacity:.18}
+.c.hl{outline:4px solid var(--yel);outline-offset:2px}
+.compact .c{min-height:84px;padding:9px 9px 30px}
+.compact .c .q,.compact .c .m{display:none}
+.compact .c .n{font-size:13px}
+.compact .c .s{font-size:9px;bottom:6px;right:6px;padding:1px 5px}
+footer{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:13px;color:#9EA3AE}
+footer b{color:var(--yel);font-size:15px}
+</style>
+<div class="board" id="board"><div class="grid" id="grid" aria-label="Bingo card"></div></div>
+<footer>
+  <span style="max-width:110ch">Orange squares are publicly reported cyber incidents affecting Australian organisations, roughly 17 June to 17 December 2026; some happened earlier and were disclosed in this window, many came through suppliers such as Yotpo, Bazaarvoice and accesso, and squares marked "claim" are ransomware-gang claims the company has not confirmed. White "still standing" squares mean no reported breach we could find as of 17 December, not that anyone is unhackable. Satire about corporate security, not the customers whose data leaked. Sources: Ironsights breach tracker, The Nightly, Reuters, SmartCompany.</span>
+  <b>Ty Tamby-Rajah · @tyr1_</b>
+</footer>
+</div>
+<script>
+{
+    const hacked = [
+      { name: 'Woolworths', meta: 'Dec · 14M Everyday Rewards records', quip: 'Hacked, then hacked again four days later. Fresh data, daily.' },
+      { name: 'Australia Post', meta: 'Dec · 5M customers, 335k staff', quip: 'Got in via two test environments. Delivered faster than your parcel.' },
+      { name: 'NAB', meta: 'Dec · DDoS, ~5 hours offline', quip: 'Spared thousands from checking their balance before Christmas.' },
+      { name: 'Bunnings', meta: 'Dec · ~70k records', quip: 'Lowest prices are just the beginning. The rest was your email.' },
+      { name: 'Coles', meta: 'Nov · nature undisclosed', quip: 'Something happened. Down, down, details are down.' },
+      { name: "Dan Murphy's", meta: "Dec · My Dan's members", quip: 'Found the only thing cheaper than a slab: your loyalty data.' },
+      { name: 'Origin Energy', meta: 'Jul + Dec · ~900k customers', quip: 'Breached twice. Finally, a reliable energy provider.' },
+      { name: 'Canva', meta: 'Oct · via a third-party tool', quip: 'Drag, drop, download: Customer_List_FINAL_v2.' },
+      { name: 'Who Gives A Crap', meta: 'Nov · names, total spend', quip: 'Hackers, clearly. They wanted your exact loo roll spend.' },
+      { name: 'Qantas', meta: 'Nov · via supplier Amadeus', quip: 'Another supplier breach. Earning points on every leak.' },
+      { name: 'Rip Curl', meta: 'Dec · Yotpo', quip: 'Searching for the perfect wave. Found your phone number.' },
+      { name: 'Kathmandu', meta: 'Dec · Yotpo', quip: 'Made for the outdoors. Your address is now outdoors too.' },
+      { name: 'Billabong', meta: 'Dec · Yotpo', quip: 'Your boardshort size is now public knowledge.' },
+      { name: 'Quiksilver', meta: 'Dec · Yotpo', quip: 'Quick by name. The hackers were quicker.' },
+      { name: 'Volcom', meta: 'Dec · Yotpo, orders confirmed', quip: 'Actually said what was taken. Most honest brand here.' },
+      { name: 'Sportscraft', meta: 'Dec · Yotpo', quip: 'Smart casual clothing. Very casual security.' },
+      { name: 'JAG', meta: 'Dec · Yotpo', quip: 'No details yet. Just vibes and an incoming scam text.' },
+      { name: 'Purebaby', meta: 'Dec · Yotpo', quip: 'Not even the onesie orders were safe.' },
+      { name: 'Antler', meta: 'Dec · Yotpo', quip: 'Luggage brand. Your data is now very well travelled.' },
+      { name: 'Saba', meta: 'Dec · Yotpo', quip: 'Beautiful tailoring. Off-the-rack security.' },
+      { name: 'Alpha-H', meta: 'Dec · Yotpo', quip: 'Promises to resurface skin. Resurfaced your email instead.' },
+      { name: 'Mr Vitamins', meta: 'Dec · Yotpo', quip: 'Supplements everything except the firewall.' },
+      { name: 'VCAA', meta: 'Nov · site defaced in VCE exams', quip: 'Swears no exam papers were stolen. Year 12s: sure, mate.' },
+      { name: 'Crown Resorts', meta: 'Dec · ~10k Rewards members', quip: 'The house does not always win. Sometimes it gets owned.' },
+      { name: 'David Jones', meta: 'Dec · customer info system', quip: 'Five weeks into administration, then hacked. Clearance sale.' },
+      { name: 'Boost Juice', meta: 'Dec · Vibe Rewards via supplier', quip: 'Your birthday and phone number, blended. Scam text on top.' },
+      { name: 'Virgin Australia', meta: 'Dec · staff details', quip: 'Cabin crew, arm doors and cross-check your inbox.' },
+      { name: 'Megaport', meta: 'Dec · trading halted', quip: 'Servers popped, trading halted, crypto wallets lighter.' },
+      { name: 'Flight Centre', meta: 'Nov · booking system', quip: 'Your passport details went travelling without you.' },
+      { name: 'Services Australia', meta: 'Sep · Medicare stats portal', quip: 'No hoodie, no ransom note. An AI agent let itself in.' },
+      { name: 'Corrective Services NSW', meta: 'Dec · via Just Connect', quip: 'The inmates are still inside. Their details escaped.' },
+      { name: 'Officeworks', meta: 'Nov · via Bazaarvoice', quip: 'Breached via a reviews site. One star, would not recommend.' },
+      { name: 'Miele', meta: 'Dec · via Bazaarvoice', quip: 'German engineering, US reviews site, Aussie data. Global.' },
+      { name: 'Bondi Sands', meta: 'Dec · via Bazaarvoice', quip: 'Sells a fake tan. Delivered a real breach.' },
+      { name: 'Sparky Direct', meta: 'Dec · via Bazaarvoice', quip: 'Electrical gear leaked through a reviews site. Shocking.' },
+      { name: 'Abnormal Beauty', meta: 'Nov · via Bazaarvoice', quip: 'Abnormal Beauty. Extremely normal 2026 breach.' },
+      { name: 'Movie World & co', meta: 'Nov · via accesso', quip: 'Newest ride on the Gold Coast: your ticket barcode.' },
+      { name: 'SEA LIFE Melbourne', meta: 'Dec · annual pass holders', quip: 'A data leak at an aquarium. Textbook phishing.' },
+      { name: 'Lorna Jane', meta: 'Nov · via third party', quip: 'Activewear. Very active threat actors.' },
+      { name: 'Universal Store', meta: 'Dec · customer and staff data', quip: 'Customers and staff both exposed. Universal, as advertised.' },
+      { name: '4WD Supacentre', meta: 'Dec · cards skimmed', quip: 'Cards skimmed for ten days. A genuine off-road adventure.' },
+      { name: 'TFE Hotels', meta: 'Dec · Adina, Travelodge guests', quip: 'Your stay dates checked out before you did.' },
+      { name: 'PetSure', meta: 'Dec · customer details', quip: 'Insured the dog. Forgot to insure the database.' },
+      { name: 'Scanlan Theodore', meta: 'Dec · via analytics supplier', quip: 'Your total spend is now everyone else\u2019s business.' },
+      { name: 'Snowys Camping', meta: 'Oct to Nov · checkout code', quip: 'Skimmer camped on checkout for six weeks. Longest trip of the year.' },
+      { name: 'QLD National Parks', meta: 'Nov · Bookeasy bookings', quip: 'Scammers now texting campers. Nature is healing.' },
+      { name: 'Oz Hair and Beauty', meta: 'Aug · order platform', quip: 'Everyone now knows about the purple shampoo.' },
+      { name: 'Napoleon Perdis', meta: 'Oct · 339k customers', quip: 'Told customers four months later. Fashionably late, darling.' },
+      { name: 'Nick Scali', meta: 'Aug · systems offline', quip: 'Orders done by hand. Mid-century furniture, mid-century IT.' },
+      { name: 'Mathspace', meta: 'Sep · unpatched server', quip: 'Teaches kids to show their working. Skipped its own updates.' },
+      { name: 'Queensland Parliament', meta: 'Dec · website knocked offline', quip: 'First time anyone has been that keen on question time.' },
+      { name: 'Generation Life', meta: 'Jun · via third-party provider', quip: 'Investment firm. Hackers invested heavily.' },
+      { name: 'Kennedy McLaughlin', meta: 'Jun · Qilin published data', quip: 'Brisbane accountants. The one audit nobody wanted.' },
+      { name: 'NSW Rural Fire Service', meta: 'Jun · historical data', quip: 'Fights real fires all summer. This one was digital.' },
+      { name: 'LR Reed', meta: 'Jul · Kairos claims 335GB', quip: 'Gang claims 335GB. Firm says data is safe. Inspection pending.' },
+      { name: 'Royal Foods', meta: 'Jul · IT environment accessed', quip: 'Royal by name. Commoner security.' },
+      { name: 'AC Small Maxwell & Co', meta: 'Jul · SafePay claim', quip: 'Ransomware gang called SafePay. Irony is alive and well.' },
+      { name: 'DigiGround', meta: 'Aug · Qilin claim', quip: 'Qilin says yes. DigiGround says no evidence. Stay tuned.' },
+      { name: 'Sharp Motor Group', meta: 'Aug · via IT provider', quip: 'Sharp by name. Not quite sharp enough.' },
+      { name: 'Hachette Australia', meta: 'Aug · book distribution hit', quip: 'Book deliveries stalled. Plot twist nobody wanted.' },
+      { name: 'Quest Apartments', meta: 'Aug · guest birth dates', quip: 'Your quest for privacy has failed.' },
+      { name: 'Ramsey Bros', meta: 'Aug · Storm claim', quip: 'Storm ransomware rolled in. Forecast unconfirmed.' },
+      { name: 'Mighty Kingdom', meta: 'Aug · repos claimed', quip: 'Game studio. Final boss: a gang called Direwolf.' },
+      { name: 'Westco Motors Cairns', meta: 'Aug · Storm claim', quip: 'Storms in Cairns are normal. This one was digital.' },
+      { name: 'Virtual Ideas', meta: 'Sep · leak-site listing', quip: 'Virtual ideas, very real leak-site listing.' },
+      { name: 'Prospect Hill Camberwell', meta: 'Sep + Nov · two gangs claim', quip: 'Claimed by Qilin, then SafePay. Very popular.' },
+      { name: 'Reddrop Group', meta: 'Sep · Qilin claim', quip: 'Red drop. Red flag.' },
+      { name: 'Auto-IT', meta: 'Sep · Storm ransomware', quip: 'Car dealer software. Auto-hacked.' },
+      { name: 'Macquarrie Corporation', meta: 'Sep · Storm listing', quip: 'Two Rs in the name. Zero firewalls, allegedly.' },
+      { name: 'Verve Portraits', meta: 'Sep · photos claimed', quip: 'Hackers claim the portraits. Worst photo day ever.' },
+      { name: 'Benedict', meta: 'Sep · INC Ransom claim', quip: 'Eggs Benedict jokes withheld out of respect.' },
+      { name: 'VETtrak', meta: 'Sep · network intrusion', quip: 'Training software. The hackers did the training.' },
+      { name: 'Agrimac', meta: 'Sep · payroll data posted', quip: 'Farm machinery company. Harvested.' },
+      { name: 'Asahi Australia', meta: 'Sep · staff data claimed', quip: 'Brews beer. Leaks data, allegedly.' },
+      { name: 'Mann Group', meta: 'Oct · The Gentlemen claim', quip: 'Hit by a gang called The Gentlemen. Not very gentlemanly.' },
+      { name: 'RMS Cloud', meta: 'Oct · booking software', quip: 'Holiday parks, now with complimentary scam texts.' },
+      { name: 'RaceTrakka', meta: 'Oct · Qilin listing', quip: 'Officially off the track.' },
+      { name: 'CDG Chartered Accounting', meta: 'Oct · Qilin claim', quip: 'Accountants again. The gangs love a spreadsheet.' },
+      { name: 'ABC', meta: 'Oct · staff devices wiped', quip: 'Aunty had to factory reset over dodgy ads.' },
+      { name: 'Creative Universe', meta: 'Oct · Qilin listing', quip: 'The universe is vast. Qilin found it anyway.' },
+      { name: 'Bathurst RSL', meta: 'Oct · documents published', quip: 'Hackers skipped the pokies and went for the server.' },
+      { name: 'WAGD', meta: 'Oct · hijacked Shopify app', quip: 'Shoppers sent to a fake checkout. Two-for-one scam.' },
+      { name: 'Poole Group', meta: 'Oct · LockBit countdown', quip: 'LockBit put up a countdown timer. Festive.' },
+      { name: 'Chadwick Switchboards', meta: 'Oct · Qilin claim', quip: 'Switched off.' },
+      { name: 'OFX', meta: 'Oct · client data accessed', quip: 'Sends your money overseas. Your data went too.' },
+      { name: 'NSW Fire History', meta: 'Oct · AI agent accessed', quip: 'An AI agent went bushwalking through the fire database.' },
+      { name: 'Kinatico', meta: 'Nov · AI-agent activity', quip: 'Background check company got a background check.' },
+      { name: 'O\u2019Brien Group', meta: 'Nov · LockBit claim, denied', quip: 'LockBit says yes. O\u2019Brien says no. Classic standoff.' },
+      { name: 'Hitachi Vantara AU', meta: 'Nov · staff data', quip: 'Breached April 2025. Disclosed November 2026. No rush.' },
+      { name: 'Golf Australia', meta: 'Nov · reader data for sale', quip: 'Hackers got a hole in one.' },
+      { name: 'Cabcharge', meta: 'Nov · via web supplier', quip: 'Your old cab receipts are back. Nobody asked.' },
+      { name: 'WISH gift cards', meta: 'Nov · balances drained', quip: 'Your Christmas gift card became someone else\u2019s Christmas.' },
+      { name: 'Power Equipment', meta: 'Nov · Qilin claim', quip: 'Power equipment. Power cut.' },
+      { name: 'Hybrytec', meta: 'Nov · Qilin listing', quip: 'Hybrid tech. Full exposure.' },
+      { name: 'Gratifii', meta: 'Nov · gift card service', quip: 'Instant gratification, for the hackers.' },
+      { name: 'IHG Hotels AU', meta: 'Nov · 69 hotels claimed', quip: 'Housekeeping forgot to tidy the servers.' },
+      { name: 'TCA Accountants', meta: 'Nov · data published', quip: 'Darwin accountants. Tax time came early.' },
+      { name: 'First State Auctions', meta: 'Nov · 1M records claimed', quip: 'Sold to the highest bidder, allegedly.' },
+      { name: 'Peninsula Energy', meta: 'Nov · US project systems', quip: 'Even our overseas projects make the card.' },
+      { name: 'Bell Financial', meta: 'Nov · TFNs, trading accounts', quip: 'The bell rang. Hackers answered.' },
+      { name: 'World Nomads', meta: 'Dec · nib travel service', quip: 'Travel insurance did not cover this trip.' },
+      { name: 'NSW Police portal', meta: 'Dec · third-party service', quip: 'Even the cops got done.' },
+      { name: 'TAFE NSW', meta: 'Dec · ~1,600 user IDs', quip: 'Cert III in Getting Hacked.' },
+      { name: 'ACNC Charity Portal', meta: 'Dec · 352 records', quip: 'Went after the charities. Low, even for 2026.' },
+      { name: 'Energy Queensland', meta: 'Dec · usage portal down', quip: 'Portal off. Lights still on.' },
+      { name: 'Tasmanian Government', meta: 'Dec · internal IT isolated', quip: 'Even Tassie. Nowhere is safe.' },
+      { name: 'QRIDA', meta: 'Dec · 12 people affected', quip: 'Twelve people. Smallest breach on the card. Still counts.' },
+      { name: 'James Cook University', meta: 'Dec · Singapore campus', quip: 'Breached in Singapore. The full international experience.' },
+      { name: 'AFG', meta: 'Dec · 13 brokers', quip: 'Thirteen mortgage brokers. Unlucky number.' },
+      { name: "Attorney-General's Dept", meta: 'Dec · practitioner register', quip: 'The department in charge of privacy law. Yes, really.' },
+      { name: 'Regional Australia Bank', meta: 'Dec · members texted', quip: 'Armidale\u2019s own bank. Hackers found Armidale.' },
+      { name: 'University of Sydney', meta: 'Dec · maths servers', quip: 'Maths department hacked. Do the sums.' },
+      { name: "McPherson's", meta: 'Dec · orders halted', quip: 'Makes beauty products. Breach not pretty.' },
+      { name: 'QLD Dept of Justice', meta: 'Dec · Teams impersonation', quip: 'Fell for a fake Teams message. Justice is blind.' },
+      { name: 'Maytronics AU', meta: 'Dec · customer systems', quip: 'Pool cleaning robots. The data pool, less clean.' },
+      { name: 'Murdoch University', meta: 'Dec · via Turnitin', quip: 'Hacked via the plagiarism checker. Original work, at least.' },
+      { name: 'MEAA', meta: 'Dec · member details', quip: 'The journalists\u2019 union finally got its own scoop.' },
+      { name: 'Fujifilm', meta: 'Dec · photo printing down', quip: 'Your Christmas photo prints: undeveloped.' },
+      { name: 'BIG W', meta: 'Dec · online shut with Woolies', quip: 'Caught in the Woolies blast radius.' },
+      { name: 'BWS', meta: 'Dec · online shut with Woolies', quip: 'Beer, Wine, Shutdown.' },
+      { name: 'Milkrun', meta: 'Dec · online shut with Woolies', quip: 'Ten-minute delivery. Indefinite pause.' }
+    ];
+    const standing = [
+      { name: 'Telstra', quip: 'Took the country offline in July with zero hackers. Why outsource?' },
+      { name: 'Commonwealth Bank', quip: 'Watched NAB go down and rang IT before the app came back.' },
+      { name: 'Westpac', quip: 'Changing its password hourly, just in case.' },
+      { name: 'ANZ', quip: 'One of three Big Four banks left. Please do not jinx it.' },
+      { name: 'Optus', quip: 'Did theirs in 2022. Now watching with popcorn.' },
+      { name: 'Medibank', quip: 'Class of 2022 alumni. Available for mentoring.' },
+      { name: 'Aldi', quip: 'No loyalty program, nothing to leak. Accidental genius.' },
+      { name: 'Kmart', quip: 'Bunnings and Officeworks got done. Christmas lunch: tense.' },
+      { name: 'Myer', quip: 'Watched David Jones get hacked. Has not blinked since.' },
+      { name: 'JB Hi-Fi', quip: 'Sells you a new laptop after you get scammed. Quiet winner.' },
+      { name: 'The ATO', quip: 'Holds every tax file number in the country. No pressure, legends.' },
+      { name: 'Chemist Warehouse', quip: 'Pulled its own site offline as a precaution. Prescribed itself a lie down.' },
+      { name: 'Mecca', quip: 'No breach yet. Even the hackers are on the waitlist.' },
+      { name: 'Target', quip: 'Kmart\u2019s quieter sibling. Hiding behind the bargain bin.' },
+      { name: 'Harvey Norman', quip: 'Lost photo printing to Fujifilm. Calls it a near-death experience.' },
+      { name: 'The Good Guys', quip: 'The name is doing a lot of heavy lifting right now.' },
+      { name: 'Bendigo Bank', quip: 'Scoping 3,000 AI ideas. Hopefully one is security.' },
+      { name: 'Suncorp', quip: 'Putting AI agents into claims. Brave choice this year.' },
+      { name: 'Bank of Queensland', quip: 'Still standing. Banana-bending levels of resilience.' },
+      { name: 'AMP', quip: 'Survived a royal commission. A ransomware gang holds no fear.' },
+      { name: 'AustralianSuper', quip: 'Holds the nation\u2019s retirement. Sleeping with one eye open.' },
+      { name: 'Afterpay', quip: 'Hackers would take your data in four easy instalments.' },
+      { name: 'Zip', quip: 'Lips zipped. So far.' },
+      { name: 'Aussie Broadband', quip: 'Customers too busy bragging about speeds to notice anything.' },
+      { name: 'Vodafone', quip: 'Unclear if not hacked or just no signal.' },
+      { name: 'Belong', quip: 'Telstra\u2019s budget brand. Inherits the outages, not the hacks.' },
+      { name: 'HCF', quip: 'A health fund that is not Medibank. Very aware of that.' },
+      { name: 'NRMA', quip: 'Will tow your car. Can it tow a ransomware gang?' },
+      { name: 'RACV', quip: 'Roadside assistance available. Cyber assistance pending.' },
+      { name: 'Rebel', quip: 'The only rebel refusing to join the trend.' },
+      { name: 'Supercheap Auto', quip: 'Cheap parts. Hopefully an expensive firewall.' },
+      { name: 'BCF', quip: 'Boating, camping, fishing. Phishing not included.' },
+      { name: 'Cotton On', quip: 'Hackers have not cottoned on. Yet.' },
+      { name: 'Country Road', quip: 'Every other road on this card is full of potholes.' },
+      { name: 'Bonds', quip: 'Comfy undies. Uncomfortable cyber climate.' },
+      { name: 'Peter Alexander', quip: 'Pyjama data remains fully private. Thank god.' },
+      { name: 'Smiggle', quip: 'Pencil cases full of secrets. Unhacked.' },
+      { name: 'Lovisa', quip: 'Sells earrings, not leaks.' },
+      { name: 'Adairs', quip: 'Linen lovers remain unexposed.' },
+      { name: 'Temple & Webster', quip: 'Online only and somehow unbreached. Witchcraft.' },
+      { name: 'Bing Lee', quip: 'Run by a family, not a ransomware gang.' },
+      { name: 'Repco', quip: 'Fixes your car. Hopefully patched its own servers.' },
+      { name: 'Petbarn', quip: 'PetSure got hit. Petbarn is staying very, very still.' },
+      { name: 'Baby Bunting', quip: 'Purebaby fell. Baby Bunting is on high alert.' },
+      { name: 'Koala', quip: 'Mattresses safe. Sleeping soundly.' },
+      { name: 'Kogan', quip: 'Sells everything. Leaked nothing. So far.' },
+      { name: 'Booktopia', quip: 'Hachette\u2019s deliveries stalled. Booktopia\u2019s shelves stayed up.' },
+      { name: 'Service NSW', quip: 'Learnt the hard way in 2020. Clean sheet this half.' },
+      { name: "Domino's", quip: 'Pizza tracker works. Hacker tracker: empty.' },
+      { name: 'Guzman y Gomez', quip: 'Guac is extra. A breach is not on the menu.' },
+      { name: "Hungry Jack's", quip: 'Hackers not hungry enough, apparently.' },
+      { name: 'Cricket Australia', quip: 'Not out.' },
+      { name: 'Myki', quip: 'Barely works for commuters. Hackers cannot make it work either.' },
+      { name: 'Australia Zoo', quip: 'Crikey. Nothing to report.' },
+      { name: "Arnott's", quip: 'Tim Tams safe. The nation exhales.' },
+      { name: 'Bega', quip: 'The Vegemite recipe is still a secret.' },
+      { name: 'Coopers', quip: 'Adelaide brewery. Hackers forgot Adelaide exists.' },
+      { name: 'Treasury Wine Estates', quip: 'Penfolds data, ageing nicely in an unhacked cellar.' },
+      { name: 'Jetstar', quip: 'Qantas got done. Jetstar will charge extra for that.' },
+      { name: 'Rex', quip: 'Barely keeping planes in the air. Hackers felt sorry for it.' },
+      { name: 'Webjet', quip: 'Booked a holiday far away from the breach headlines.' },
+      { name: 'Seek', quip: 'Hackers seek. Have not found.' },
+      { name: 'REA Group', quip: 'Your rental application stays scarily thorough and private.' },
+      { name: 'Domain', quip: 'Still owns its domain. For now.' },
+      { name: 'Carsales', quip: 'No data on the market. Unlike your old Corolla.' },
+      { name: 'Airtasker', quip: 'Need someone to hack you? Task not posted yet.' },
+      { name: 'WiseTech Global', quip: 'Plenty of headlines lately. None of them a breach.' },
+      { name: 'AGL', quip: 'Origin got breached twice. AGL is smugly checking its meter.' },
+      { name: 'EnergyAustralia', quip: 'Same industry as Origin. Very different luck.' },
+      { name: 'Nine', quip: 'Will report on every breach. Just not its own.' },
+      { name: 'Foxtel', quip: 'Streams everything except your data.' },
+      { name: 'Westfield', quip: 'Half the shops inside got hacked. The building is fine.' },
+      { name: 'BHP', quip: 'Digs up iron ore. Hackers yet to dig in.' },
+      { name: 'Toll', quip: 'Learnt the hard way in 2020. Still standing this time.' }
+    ];
+
+const N = 14, FREE = 90, KEY = 'aussie-breach-bingo-v1';
+const slots = new Array(N * N);
+slots[FREE] = { name: 'FREE SPACE', meta: 'Every single press release', quip: '\u201cWe take your privacy very seriously.\u201d', kind: 'free' };
+const open = [];
+for (let i = 0; i < N * N; i++) if (i !== FREE) open.push(i);
+let seed = 20261217;
+const rand = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+for (let i = open.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = open[i]; open[i] = open[j]; open[j] = t; }
+open.slice(0, standing.length).sort((a, b) => a - b).forEach((p, k) => { slots[p] = Object.assign({ meta: 'No reported breach (yet)', kind: 'standing' }, standing[k]); });
+let h = 0;
+for (let i = 0; i < slots.length; i++) if (!slots[i]) slots[i] = Object.assign({ kind: 'hacked' }, hacked[h++]);
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lines = [];
+for (let r = 0; r < N; r++) lines.push(Array.from({ length: N }, (_, c) => r * N + c));
+for (let c = 0; c < N; c++) lines.push(Array.from({ length: N }, (_, r) => r * N + c));
+lines.push(Array.from({ length: N }, (_, k) => k * N + k));
+lines.push(Array.from({ length: N }, (_, k) => k * N + (N - 1 - k)));
+
+let state = { flipped: {}, compact: false };
+const load = d => { if (d && typeof d === 'object') state = { flipped: d.flipped || {}, compact: !!d.compact }; };
+try { load(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+const isOn = i => slots[i].kind === 'free' || ((slots[i].kind === 'hacked') !== !!state.flipped[i]);
+const grid = document.getElementById('grid');
+const X = '<svg class="x" aria-hidden="true" width="20" height="20" viewBox="0 0 26 26"><path d="M4 4 L22 22 M22 4 L4 22" stroke="#F5E50A" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg>';
+grid.innerHTML = slots.map((d, i) => d.kind === 'free'
+  ? `<div class="c free" data-i="${i}"><span class="n">${esc(d.name)}</span><span class="m">${esc(d.meta)}</span><span class="q">${esc(d.quip)}</span></div>`
+  : `<button type="button" class="c" data-i="${i}"><span class="n">${esc(d.name)}</span><span class="m">${esc(d.meta)}</span><span class="q">${esc(d.quip)}</span>${X}<span class="s" aria-hidden="true"></span></button>`).join('');
+const cells = [...grid.children];
+
+const render = () => {
+  let count = 0;
+  cells.forEach((el, i) => {
+    if (slots[i].kind === 'free') return;
+    const on = isOn(i);
+    if (on) count++;
+    el.classList.toggle('on', on);
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    el.querySelector('.s').textContent = on ? 'PWNED' : 'SAFE... FOR NOW';
+  });
+  const done = lines.filter(l => l.every(isOn)).length;
+  document.getElementById('count').textContent = count;
+  document.getElementById('lines').textContent = done;
+  const b = document.getElementById('banner');
+  b.hidden = done === 0;
+  b.textContent = count === 195 ? 'FULL HOUSE. Australia is fully pwned.' : 'BINGO! Change your passwords.';
+  document.getElementById('board').classList.toggle('compact', state.compact);
+  document.getElementById('compact').setAttribute('aria-pressed', state.compact ? 'true' : 'false');
+  window.claude?.hot?.snapshot?.(() => state);
+};
+
+grid.addEventListener('click', e => {
+  const el = e.target.closest('button.c');
+  if (!el) return;
+  const i = +el.dataset.i;
+  state.flipped[i] = !state.flipped[i];
+  if (!state.flipped[i]) delete state.flipped[i];
+  save(); render();
+});
+document.getElementById('compact').addEventListener('click', () => { state.compact = !state.compact; save(); render(); });
+document.getElementById('reset').addEventListener('click', () => { state.flipped = {}; save(); render(); note('Card reset to the real-world state as of 17 December.'); });
+const note = t => { const n = document.getElementById('note'); n.textContent = t; clearTimeout(note.t); note.t = setTimeout(() => n.textContent = '', 3500); };
+document.getElementById('copy').addEventListener('click', async () => {
+  const c = document.getElementById('count').textContent, l = document.getElementById('lines').textContent;
+  const text = `I've crossed off ${c} of 195 on Aussie Breach Bingo (${l} lines). Made by Ty Tamby-Rajah, @tyr1_ on Instagram.`;
+  try { await navigator.clipboard.writeText(text); note('Score copied. Paste it anywhere.'); } catch (e) { note(text); }
+});
+document.getElementById('q').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  let first = null, hits = 0;
+  cells.forEach((el, i) => {
+    const m = q && slots[i].name.toLowerCase().includes(q);
+    el.classList.toggle('dim', !!q && !m);
+    el.classList.toggle('hl', !!m);
+    if (m) { hits++; if (!first) first = el; }
+  });
+  if (first) first.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  note(q ? (hits ? `${hits} match${hits > 1 ? 'es' : ''}` : 'Not on the card. Lucky them.') : '');
+});
+
+const wm = document.getElementById('wm');
+wm.innerHTML = Array.from({ length: 22 }, (_, i) => `<span style="margin-left:${(i % 2) * -220}px">TY TAMBY-RAJAH  ·  @tyr1_  ·  TY TAMBY-RAJAH  ·  @tyr1_  ·  TY TAMBY-RAJAH  ·  @tyr1_  ·  TY TAMBY-RAJAH  ·  @tyr1_</span>`).join('');
+
+const hot = window.claude?.hot;
+if (hot?.ready) hot.ready(d => { if (d && d.flipped) load(d); render(); }); else render();
+}
+</script>
+</body>
+</html>
