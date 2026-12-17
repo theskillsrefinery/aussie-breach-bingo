@@ -48,12 +48,12 @@ h1{margin:0;font-size:clamp(40px,6.4vw,120px);line-height:.95;color:var(--yel);l
 <div class="wm" aria-hidden="true" id="wm"></div>
 <div class="wrap">
 <header>
-  <div class="top"><span class="tag">Jun to Dec 2026 · Collector's edition</span><span>First to a line wins 12 months of free credit monitoring. A full house wins a brand new identity. Someone has already made you one.</span></div>
+  <div class="top"><span class="tag">Live edition · updated <span id="upd2">17 December 2026</span></span><span>First to a line wins 12 months of free credit monitoring. A full house wins a brand new identity. Someone has already made you one.</span></div>
   <div class="title"><h1>AUSSIE BREACH BINGO</h1><a class="me" href="https://www.instagram.com/tyr1_/">Ty Tamby-Rajah <span>@tyr1_</span></a></div>
-  <p class="lede">Six months. 121 breaches. 74 survivors. 195 squares. Orange means already hacked. White means still standing, for now: tap it the day it hits the news. Your card saves in your browser. Lines are counted on the full 14 by 14 card, so on smaller screens the squares simply stack down the page.</p>
+  <p class="lede">Since June 2026: <span id="nh">121</span> breaches. <span id="ns">74</span> survivors. <span id="nt">195</span> squares. Orange means already hacked. White means still standing, for now: tap it the day it hits the news. Your card saves in your browser. Lines are counted on the full <span id="nn">14 by 14</span> card, so on smaller screens the squares simply stack down the page.</p>
   <div class="bar">
-    <div class="stat"><b id="count">121</b><small>of 195 crossed off</small></div>
-    <div class="stat"><b id="lines">0</b><small>of 30 lines</small></div>
+    <div class="stat"><b id="count">121</b><small>of <span id="nt2">195</span> crossed off</small></div>
+    <div class="stat"><b id="lines">0</b><small>of <span id="nl">30</span> lines</small></div>
     <div class="key"><i style="background:var(--hit)"></i>Already hacked</div>
     <div class="key"><i style="background:#fff"></i>Still standing (for now)</div>
     <div class="banner" id="banner" role="status" hidden></div>
@@ -71,8 +71,8 @@ h1{margin:0;font-size:clamp(40px,6.4vw,120px);line-height:.95;color:var(--yel);l
 .board{margin-top:14px;padding-bottom:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .compact .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
-@media (min-width:2300px){.grid{grid-template-columns:repeat(14,minmax(0,1fr))}}
-@media (min-width:1560px){.compact .grid{grid-template-columns:repeat(14,minmax(0,1fr))}}
+@media (min-width:2300px){.grid{grid-template-columns:repeat(var(--n,14),minmax(0,1fr))}}
+@media (min-width:1560px){.compact .grid{grid-template-columns:repeat(var(--n,14),minmax(0,1fr))}}
 @media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.compact .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.c{min-height:0;padding:10px 10px 38px}.c .n{font-size:15px}.c .q{font-size:13px}.wm span{font-size:28px}}
 .c{position:relative;min-height:196px;padding:12px 11px 40px;border-radius:12px;border:2px solid #fff;background:#fff;color:var(--bg);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:5px;overflow:hidden;transition:transform .12s}
 .c:hover{transform:translateY(-2px)}
@@ -98,12 +98,14 @@ footer b{color:var(--yel);font-size:15px}
 </style>
 <div class="board" id="board"><div class="grid" id="grid" aria-label="Bingo card"></div></div>
 <footer>
-  <span style="max-width:110ch">Orange squares are publicly reported cyber incidents affecting Australian organisations, roughly 17 June to 17 December 2026; some happened earlier and were disclosed in this window, many came through suppliers such as Yotpo, Bazaarvoice and accesso, and squares marked "claim" are ransomware-gang claims the company has not confirmed. White "still standing" squares mean no reported breach we could find as of 17 December, not that anyone is unhackable. Satire about corporate security, not the customers whose data leaked. Sources: Ironsights breach tracker, The Nightly, Reuters, SmartCompany.</span>
+  <span style="max-width:110ch">Orange squares are publicly reported cyber incidents affecting Australian organisations, from 17 June 2026 onwards, last updated <span id="upd">17 December 2026</span>; some happened earlier and were disclosed in this window, many came through suppliers such as Yotpo, Bazaarvoice and accesso, and squares marked "claim" are ransomware-gang claims the company has not confirmed. White "still standing" squares mean no reported breach we could find as of the last update, not that anyone is unhackable. Satire about corporate security, not the customers whose data leaked. Sources: Ironsights breach tracker, The Nightly, Reuters, SmartCompany.</span>
   <b>Ty Tamby-Rajah · @tyr1_</b>
 </footer>
 </div>
 <script>
 {
+// BINGO-DATA-START
+const UPDATED = '17 December 2026';
     const hacked = [
       { name: 'Woolworths', meta: 'Dec · 14M Everyday Rewards records', quip: 'Hacked, then hacked again four days later. Fresh data, daily.' },
       { name: 'Australia Post', meta: 'Dec · 5M customers, 335k staff', quip: 'Got in via two test environments. Delivered faster than your parcel.' },
@@ -304,7 +306,11 @@ footer b{color:var(--yel);font-size:15px}
       { name: 'Toll', quip: 'Learnt the hard way in 2020. Still standing this time.' }
     ];
 
-const N = 14, FREE = 90, KEY = 'aussie-breach-bingo-v1';
+// BINGO-DATA-END
+const KEY = 'aussie-breach-bingo-v2';
+const N = Math.ceil(Math.sqrt(hacked.length + standing.length + 1));
+const FREE = Math.floor(N / 2) * N + Math.floor(N / 2);
+const TOTAL = N * N - 1;
 const slots = new Array(N * N);
 slots[FREE] = { name: 'FREE SPACE', meta: 'Every single press release', quip: '\u201cWe take your privacy very seriously.\u201d', kind: 'free' };
 const open = [];
@@ -312,7 +318,9 @@ for (let i = 0; i < N * N; i++) if (i !== FREE) open.push(i);
 let seed = 20261217;
 const rand = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 for (let i = open.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = open[i]; open[i] = open[j]; open[j] = t; }
-open.slice(0, standing.length).sort((a, b) => a - b).forEach((p, k) => { slots[p] = Object.assign({ meta: 'No reported breach (yet)', kind: 'standing' }, standing[k]); });
+const spare = Array.from({ length: TOTAL - hacked.length - standing.length }, (_, k) => ({ name: 'Mystery brand #' + (k + 1), quip: 'Reserved for whoever gets hit next.' }));
+const pool = [...standing, ...spare];
+open.slice(0, pool.length).sort((a, b) => a - b).forEach((p, k) => { slots[p] = Object.assign({ meta: 'No reported breach (yet)', kind: 'standing' }, pool[k]); });
 let h = 0;
 for (let i = 0; i < slots.length; i++) if (!slots[i]) slots[i] = Object.assign({ kind: 'hacked' }, hacked[h++]);
 
@@ -328,13 +336,17 @@ const load = d => { if (d && typeof d === 'object') state = { flipped: d.flipped
 try { load(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
-const isOn = i => slots[i].kind === 'free' || ((slots[i].kind === 'hacked') !== !!state.flipped[i]);
+const isOn = i => slots[i].kind === 'free' || ((slots[i].kind === 'hacked') !== !!state.flipped[slots[i].name]);
 const grid = document.getElementById('grid');
 const X = '<svg class="x" aria-hidden="true" width="20" height="20" viewBox="0 0 26 26"><path d="M4 4 L22 22 M22 4 L4 22" stroke="#F5E50A" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg>';
 grid.innerHTML = slots.map((d, i) => d.kind === 'free'
   ? `<div class="c free" data-i="${i}"><span class="n">${esc(d.name)}</span><span class="m">${esc(d.meta)}</span><span class="q">${esc(d.quip)}</span></div>`
   : `<button type="button" class="c" data-i="${i}"><span class="n">${esc(d.name)}</span><span class="m">${esc(d.meta)}</span><span class="q">${esc(d.quip)}</span>${X}<span class="s" aria-hidden="true"></span></button>`).join('');
 const cells = [...grid.children];
+grid.style.setProperty('--n', N);
+const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+setT('nh', hacked.length); setT('ns', TOTAL - hacked.length); setT('nt', TOTAL); setT('nt2', TOTAL);
+setT('nl', 2 * N + 2); setT('nn', N + ' by ' + N); setT('upd', UPDATED); setT('upd2', UPDATED);
 
 const render = () => {
   let count = 0;
@@ -351,7 +363,7 @@ const render = () => {
   document.getElementById('lines').textContent = done;
   const b = document.getElementById('banner');
   b.hidden = done === 0;
-  b.textContent = count === 195 ? 'FULL HOUSE. Australia is fully pwned.' : 'BINGO! Change your passwords.';
+  b.textContent = count === TOTAL ? 'FULL HOUSE. Australia is fully pwned.' : 'BINGO! Change your passwords.';
   document.getElementById('board').classList.toggle('compact', state.compact);
   document.getElementById('compact').setAttribute('aria-pressed', state.compact ? 'true' : 'false');
   window.claude?.hot?.snapshot?.(() => state);
@@ -360,17 +372,17 @@ const render = () => {
 grid.addEventListener('click', e => {
   const el = e.target.closest('button.c');
   if (!el) return;
-  const i = +el.dataset.i;
-  state.flipped[i] = !state.flipped[i];
-  if (!state.flipped[i]) delete state.flipped[i];
+  const k = slots[+el.dataset.i].name;
+  state.flipped[k] = !state.flipped[k];
+  if (!state.flipped[k]) delete state.flipped[k];
   save(); render();
 });
 document.getElementById('compact').addEventListener('click', () => { state.compact = !state.compact; save(); render(); });
-document.getElementById('reset').addEventListener('click', () => { state.flipped = {}; save(); render(); note('Card reset to the real-world state as of 17 December.'); });
+document.getElementById('reset').addEventListener('click', () => { state.flipped = {}; save(); render(); note('Card reset to the real-world state as of ' + UPDATED + '.'); });
 const note = t => { const n = document.getElementById('note'); n.textContent = t; clearTimeout(note.t); note.t = setTimeout(() => n.textContent = '', 3500); };
 document.getElementById('copy').addEventListener('click', async () => {
   const c = document.getElementById('count').textContent, l = document.getElementById('lines').textContent;
-  const text = `I've crossed off ${c} of 195 on Aussie Breach Bingo (${l} lines). Made by Ty Tamby-Rajah, @tyr1_ on Instagram.`;
+  const text = `I've crossed off ${c} of ${TOTAL} on Aussie Breach Bingo (${l} lines). Made by Ty Tamby-Rajah, @tyr1_ on Instagram.`;
   try { await navigator.clipboard.writeText(text); note('Score copied. Paste it anywhere.'); } catch (e) { note(text); }
 });
 document.getElementById('q').addEventListener('input', e => {
