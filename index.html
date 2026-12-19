@@ -105,7 +105,7 @@ footer b{color:var(--yel);font-size:15px}
 <script>
 {
 // BINGO-DATA-START
-const UPDATED = '19 December 2026';
+const UPDATED = '20 December 2026';
     const hacked = [
       { name: 'Woolworths', meta: 'Dec · 14M Everyday Rewards records', quip: 'Hacked, then hacked again four days later. Fresh data, daily.' },
       { name: 'Australia Post', meta: 'Dec · 5M customers, 335k staff', quip: 'Got in via two test environments. Delivered faster than your parcel.' },
@@ -196,7 +196,7 @@ const UPDATED = '19 December 2026';
       { name: 'Kinatico', meta: 'Nov · AI-agent activity', quip: 'Background check company got a background check.' },
       { name: 'O\u2019Brien Group', meta: 'Nov · LockBit claim, denied', quip: 'LockBit says yes. O\u2019Brien says no. Classic standoff.' },
       { name: 'Hitachi Vantara AU', meta: 'Nov · staff data', quip: 'Breached April 2025. Disclosed November 2026. No rush.' },
-      { name: 'Golf Australia', meta: 'Nov · reader data for sale', quip: 'Hackers got a hole in one.' },
+      { name: 'Golf Australia', meta: 'Nov + Dec · CONNECT links disabled', quip: 'Back for a second round. The hackers are playing off scratch.' },
       { name: 'Cabcharge', meta: 'Nov · via web supplier', quip: 'Your old cab receipts are back. Nobody asked.' },
       { name: 'WISH gift cards', meta: 'Nov · balances drained', quip: 'Your Christmas gift card became someone else\u2019s Christmas.' },
       { name: 'Power Equipment', meta: 'Nov · Qilin claim', quip: 'Power equipment. Power cut.' },
@@ -262,7 +262,25 @@ const UPDATED = '19 December 2026';
       { name: 'Go-To Skincare', meta: 'Dec · via ex-review provider Yotpo', quip: 'Your go-to for skincare. Now a scammer\u2019s go-to for phone numbers.' },
       { name: 'INDUSTRIE', meta: 'Dec · Yotpo', quip: 'Menswear for the office. Your address is now out of office.' },
       { name: 'Archies', meta: 'Dec · Yotpo, order details', quip: 'Famous for arch support. None for the data, sadly.' },
-      { name: 'Beacon Lighting', meta: 'Dec · Yotpo, details downloaded', quip: 'Lights up your home. Lit up your phone number for scammers.' }
+      { name: 'Beacon Lighting', meta: 'Dec · Yotpo, details downloaded', quip: 'Lights up your home. Lit up your phone number for scammers.' },
+      { name: 'Kmart', meta: 'Dec · Yotpo, names and orders', quip: 'Hid in the bargain bin for weeks. Yotpo dragged it to the checkout.' },
+      { name: 'Aldi', meta: 'Dec · internal apps, supplier systems', quip: 'No loyalty program to leak, so they hit the supplier systems. Luck ran out.' },
+      { name: 'Klevo (Fly Wallet)', meta: 'Dec · 1,800 card tokens via supplier', quip: 'Tokens swapped, no card numbers taken. Wallet was fly, supplier less so.' },
+      { name: 'Isentia', meta: 'Dec · platform offline', quip: 'Monitors the news for a living. Made the news instead, again.' },
+      { name: 'Nimble', meta: 'Dec · ID and loan details at risk', quip: 'Small loans, fast approvals. The hackers were faster.' },
+      { name: 'San Churro', meta: 'Dec · el Social member data', quip: 'Members joined for the churros. Their contact details got dunked.' },
+      { name: 'Sunshine Coast Council', meta: 'Dec · fake IT call, 3k files', quip: 'Fell for a fake helpdesk call. Have you tried turning the staffer off and on?' },
+      { name: 'Princess Polly', meta: 'Dec · Yotpo', quip: 'Second breach for the brand. Some trends really do come back around.' },
+      { name: 'Sportsgirl', meta: 'Dec · Yotpo', quip: 'Your shopping bag got checked out by someone else.' },
+      { name: 'Showpo', meta: 'Dec · Yotpo', quip: 'Show-stopping outfits. The breach stopped the show.' },
+      { name: 'Meshki', meta: 'Dec · Yotpo', quip: 'Sculpted dresses. Yotpo sculpted a nice customer list for someone else.' },
+      { name: 'Roxy', meta: 'Dec · Yotpo', quip: 'Billabong and Quiksilver already fell. The whole surf family is on the card.' },
+      { name: 'Henne', meta: 'Dec · Yotpo', quip: 'Minimalist fashion. Minimalist data protection.' },
+      { name: 'ALEXANDRA', meta: 'Dec · Yotpo', quip: 'Elegant workwear. Inelegant choice of review widget.' },
+      { name: 'Boori', meta: 'Dec · Yotpo', quip: 'Builds sturdy nursery furniture. The review widget was less sturdy.' },
+      { name: 'Early Settler', meta: 'Dec · Yotpo', quip: 'Furniture for settling in. Your details settled somewhere else.' },
+      { name: 'Mizuno', meta: 'Dec · Yotpo', quip: 'Running shoes. Your details ran off without you.' },
+      { name: 'Inglewood Coffee Roasters', meta: 'Dec · Yotpo', quip: 'Roasts beans for a living. Got roasted by a reviews widget.' }
     ];
     const standing = [
       { name: 'Telstra', quip: 'Took the country offline in July with zero hackers. Why outsource?' },
@@ -271,13 +289,11 @@ const UPDATED = '19 December 2026';
       { name: 'ANZ', quip: 'One of three Big Four banks left. Please do not jinx it.' },
       { name: 'Optus', quip: 'Did theirs in 2022. Now watching with popcorn.' },
       { name: 'Medibank', quip: 'Class of 2022 alumni. Available for mentoring.' },
-      { name: 'Aldi', quip: 'No loyalty program, nothing to leak. Accidental genius.' },
-      { name: 'Kmart', quip: 'Bunnings and Officeworks got done. Christmas lunch: tense.' },
       { name: 'Myer', quip: 'Watched David Jones get hacked. Has not blinked since.' },
       { name: 'The ATO', quip: 'Holds every tax file number in the country. No pressure, legends.' },
       { name: 'Chemist Warehouse', quip: 'Pulled its own site offline as a precaution. Prescribed itself a lie down.' },
       { name: 'Mecca', quip: 'No breach yet. Even the hackers are on the waitlist.' },
-      { name: 'Target', quip: 'Kmart\u2019s quieter sibling. Hiding behind the bargain bin.' },
+      { name: 'Target', quip: 'Kmart\u2019s quieter sibling just got done. Target is hiding in the bargain bin.' },
       { name: 'Harvey Norman', quip: 'Lost photo printing to Fujifilm. Calls it a near-death experience.' },
       { name: 'The Good Guys', quip: 'The name is doing a lot of heavy lifting right now.' },
       { name: 'Bendigo Bank', quip: 'Scoping 3,000 AI ideas. Hopefully one is security.' },
